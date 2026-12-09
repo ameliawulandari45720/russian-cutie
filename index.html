@@ -1,0 +1,787 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Письмо для Тимофея ♡</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
+
+:root {
+  --blue: #142b4a;
+  --light-blue: #8bb8e8;
+  --white: #f8fbff;
+  --red: #e76c83;
+  --pink: #f5b9c9;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  font-family: 'Comfortaa', sans-serif;
+  background: linear-gradient(135deg, #101e38, #244d79, #172d4b);
+  color: var(--white);
+  overflow-x: hidden;
+}
+
+#stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.star {
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+  animation: twinkle 3s infinite alternate;
+}
+
+@keyframes twinkle {
+  from {opacity: .2; transform: scale(.7);}
+  to {opacity: 1; transform: scale(1.3);}
+}
+
+.heart {
+  position: fixed;
+  bottom: -30px;
+  color: #ff9fb6;
+  pointer-events: none;
+  animation: floatUp 7s linear forwards;
+  z-index: 0;
+}
+
+@keyframes floatUp {
+  to {
+    transform: translateY(-110vh) rotate(40deg);
+    opacity: 0;
+  }
+}
+
+.page {
+  display: none;
+  min-height: 100vh;
+  width: 100%;
+  padding: 35px 20px;
+  position: relative;
+  z-index: 1;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  animation: appear .8s ease;
+}
+
+.page.active {
+  display: flex;
+}
+
+@keyframes appear {
+  from {opacity: 0; transform: translateY(20px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+h1, h2 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 500;
+}
+
+h1 {
+  font-size: clamp(35px, 7vw, 65px);
+  margin-bottom: 20px;
+}
+
+h2 {
+  font-size: clamp(27px, 5vw, 42px);
+  margin-bottom: 20px;
+}
+
+p {
+  line-height: 1.9;
+  font-size: 14px;
+  color: #e4edf9;
+}
+
+.small {
+  font-size: 12px;
+  color: #b9cce5;
+  letter-spacing: 2px;
+  margin-bottom: 25px;
+}
+
+.card {
+  width: min(100%, 520px);
+  padding: 35px 27px;
+  border: 1px solid rgba(255,255,255,.22);
+  background: rgba(255,255,255,.09);
+  backdrop-filter: blur(15px);
+  border-radius: 25px;
+  box-shadow: 0 15px 50px rgba(0,0,0,.18);
+}
+
+input {
+  width: 100%;
+  padding: 16px;
+  border: 1px solid rgba(255,255,255,.4);
+  border-radius: 15px;
+  outline: none;
+  margin: 25px 0 15px;
+  background: rgba(255,255,255,.12);
+  color: white;
+  font-family: inherit;
+  text-align: center;
+  font-size: 15px;
+}
+
+input::placeholder {
+  color: #c1d0e2;
+}
+
+button {
+  padding: 14px 25px;
+  border: none;
+  border-radius: 30px;
+  background: linear-gradient(135deg, #f4a9bc, #e36b88);
+  color: #263750;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  transition: .3s;
+  margin: 8px;
+}
+
+button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(236,126,157,.3);
+}
+
+button.secondary {
+  background: rgba(255,255,255,.14);
+  color: white;
+  border: 1px solid rgba(255,255,255,.3);
+}
+
+.envelope {
+  font-size: 85px;
+  margin-bottom: 25px;
+  animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+  50% {transform: translateY(-10px);}
+}
+
+.divider {
+  width: 75px;
+  height: 2px;
+  background: var(--pink);
+  margin: 25px auto;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: 15px;
+  width: min(100%, 650px);
+  margin: 20px auto;
+}
+
+.memory {
+  padding: 25px 15px;
+  background: rgba(255,255,255,.1);
+  border: 1px solid rgba(255,255,255,.17);
+  border-radius: 20px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.memory:hover {
+  background: rgba(255,255,255,.19);
+  transform: translateY(-5px);
+}
+
+.memory .emoji {
+  font-size: 32px;
+  display: block;
+  margin-bottom: 15px;
+}
+
+.memory h3 {
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.memory p {
+  display: none;
+  font-size: 12px;
+}
+
+.memory.open p {
+  display: block;
+  animation: appear .5s;
+}
+
+.promise {
+  max-width: 520px;
+  width: 100%;
+  padding: 17px;
+  margin: 7px 0;
+  text-align: left;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,.2);
+  background: rgba(255,255,255,.08);
+  cursor: pointer;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.promise.checked {
+  background: rgba(236,151,177,.2);
+  border-color: var(--pink);
+}
+
+.music {
+  max-width: 390px;
+  width: 100%;
+  padding: 28px;
+  border-radius: 25px;
+  background: rgba(255,255,255,.1);
+  border: 1px solid rgba(255,255,255,.2);
+}
+
+.album {
+  width: 180px;
+  height: 180px;
+  margin: 0 auto 25px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #9dc7ef, #e9a5bc, #1d426a);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 70px;
+  box-shadow: 0 10px 35px rgba(0,0,0,.25);
+}
+
+.music-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 25px;
+  margin-bottom: 7px;
+}
+
+.music-sub {
+  color: #c2d2e7;
+  font-size: 12px;
+}
+
+#progress {
+  width: 100%;
+  margin: 22px 0;
+  accent-color: var(--pink);
+}
+
+.final-heart {
+  font-size: 65px;
+  color: #ff9eb7;
+  animation: heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat {
+  50% {transform: scale(1.2);}
+}
+
+.final-letter {
+  max-width: 560px;
+  text-align: center;
+  line-height: 2;
+}
+
+.footer {
+  margin-top: 30px;
+  font-size: 11px;
+  color: #a9c0dc;
+}
+
+@media(max-width:500px) {
+  .cards {grid-template-columns: 1fr;}
+  .card {padding: 27px 19px;}
+}
+</style>
+</head>
+
+<body>
+
+<div id="stars"></div>
+
+<!-- MUSIC -->
+<audio id="song" preload="metadata">
+  <source src="moj-marmeladny.mp3" type="audio/mpeg">
+</audio>
+
+<!-- PAGE 1 -->
+<section class="page active" id="page1">
+
+  <div class="small">A LITTLE SECRET LETTER ♡</div>
+
+  <div class="envelope">💌</div>
+
+  <h1>Привет,<br>Тимофей...</h1>
+
+  <div class="card">
+    <p>Кажется, у меня есть кое-что для тебя.</p>
+    <div class="divider"></div>
+
+    <p>Но сначала убедимся, что это именно ты.</p>
+
+    <input id="nameInput" placeholder="Как тебя зовут?">
+
+    <button onclick="checkName()">Открыть письмо ♡</button>
+
+    <p id="error" style="color:#ffabbc;display:none;">
+      Хм... Кажется, это письмо не для тебя. Попробуй ещё раз ♡
+    </p>
+  </div>
+
+  <div class="footer">made with a little bit of love ♡</div>
+</section>
+
+
+<!-- PAGE 2 -->
+<section class="page" id="page2">
+
+  <div class="envelope">💌</div>
+
+  <div class="small">ТОЛЬКО ДЛЯ ТЕБЯ</div>
+
+  <h1>Наконец-то ты здесь...</h1>
+
+  <div class="card">
+    <p>
+      Тимофей, я долго думала, как начать это письмо.
+      Честно говоря, мне даже немного неловко.
+    </p>
+
+    <div class="divider"></div>
+
+    <p>
+      Ведь ты знаешь, что я иногда люблю тебя дразнить.
+      И, кажется, ты уже успел дать мне особенное прозвище —
+      маленькая преступница.
+    </p>
+
+    <br>
+
+    <p>
+      Ну что ж... Возможно, я действительно немного виновата.
+      Но разве можно обвинять меня в том, что мне нравится
+      видеть твою реакцию? :)
+    </p>
+
+    <br>
+
+    <p>
+      Сегодня у этой маленькой преступницы есть кое-что
+      совершенно особенное для тебя.
+    </p>
+  </div>
+
+  <button onclick="nextPage(3)">Продолжить →</button>
+</section>
+
+
+<!-- PAGE 3 -->
+<section class="page" id="page3">
+
+  <div class="small">НЕБОЛЬШИЕ ПРИЗНАНИЯ</div>
+
+  <h2>Знаешь, Тимофей?</h2>
+
+  <p>Есть несколько вещей, которые я хочу тебе сказать.</p>
+
+  <div class="cards">
+
+    <div class="memory" onclick="toggleCard(this)">
+      <span class="emoji">🌷</span>
+      <h3>Твоя улыбка</h3>
+      <p>
+        Мне нравится представлять твою улыбку.
+        Надеюсь, у меня получится чаще становиться её причиной.
+      </p>
+    </div>
+
+    <div class="memory" onclick="toggleCard(this)">
+      <span class="emoji">💬</span>
+      <h3>Наши разговоры</h3>
+      <p>
+        Даже самые обычные разговоры с тобой могут
+        сделать мой день намного интереснее.
+      </p>
+    </div>
+
+    <div class="memory" onclick="toggleCard(this)">
+      <span class="emoji">😈</span>
+      <h3>Твои реакции</h3>
+      <p>
+        Признаюсь, иногда я специально тебя дразню.
+        Просто твои реакции слишком забавные!
+      </p>
+    </div>
+
+    <div class="memory" onclick="toggleCard(this)">
+      <span class="emoji">💙</span>
+      <h3>Ты сам</h3>
+      <p>
+        Мне нравится узнавать тебя. Не только твои
+        хорошие стороны, но и маленькие странности.
+      </p>
+    </div>
+
+  </div>
+
+  <p>Нажми на каждую карточку, чтобы открыть маленький секрет ♡</p>
+
+  <button onclick="nextPage(4)">Дальше →</button>
+</section>
+
+
+<!-- PAGE 4 -->
+<section class="page" id="page4">
+
+  <div class="small">ОБЕЩАНИЯ МАЛЕНЬКОЙ ПРЕСТУПНИЦЫ</div>
+
+  <h2>Можно кое-что пообещать?</h2>
+
+  <p style="margin-bottom:20px;">
+    Несколько маленьких обещаний для тебя.
+  </p>
+
+  <div id="promises">
+
+    <div class="promise" onclick="togglePromise(this)">
+      ♡ Я постараюсь поддерживать тебя, когда тебе будет нелегко.
+    </div>
+
+    <div class="promise" onclick="togglePromise(this)">
+      ♡ Я буду слушать тебя, даже когда тебе просто захочется поговорить.
+    </div>
+
+    <div class="promise" onclick="togglePromise(this)">
+      ♡ Я буду уважать твои чувства и твоё личное пространство.
+    </div>
+
+    <div class="promise" onclick="togglePromise(this)">
+      ♡ Я продолжу иногда тебя дразнить... но только немножко! :)
+    </div>
+
+    <div class="promise" onclick="togglePromise(this)">
+      ♡ Я хочу, чтобы у нас появлялось больше приятных воспоминаний.
+    </div>
+
+  </div>
+
+  <p style="margin-top:15px;font-size:11px;">
+    Нажимай на обещания, чтобы отметить их ♡
+  </p>
+
+  <button onclick="nextPage(5)">У меня есть ещё кое-что →</button>
+</section>
+
+
+<!-- PAGE 5 -->
+<section class="page" id="page5">
+
+  <div class="small">ОДНА ОСОБЕННАЯ ПЕСНЯ</div>
+
+  <h2>Для тебя, Тимофей ♡</h2>
+
+  <p style="margin-bottom:25px;">
+    Есть песня, которую я хочу оставить
+    частью этого маленького подарка.
+  </p>
+
+  <div class="music">
+
+    <div class="album">🍬</div>
+
+    <div class="music-title">Мой мармеладный</div>
+
+    <div class="music-sub">Катя Лель</div>
+
+    <input type="range" id="progress" value="0" min="0" max="100">
+
+    <div style="display:flex;justify-content:space-between;font-size:11px;">
+      <span id="current">0:00</span>
+      <span id="duration">0:00</span>
+    </div>
+
+    <button onclick="toggleMusic()" id="playBtn">
+      ▶ Воспроизвести
+    </button>
+
+    <p id="musicError" style="font-size:11px;margin-top:12px;"></p>
+
+  </div>
+
+  <p style="margin-top:25px;">
+    Пусть эта мелодия станет маленькой частью
+    нашего воспоминания.
+  </p>
+
+  <button onclick="nextPage(6)">Последняя страница →</button>
+</section>
+
+
+<!-- PAGE 6 -->
+<section class="page" id="page6">
+
+  <div class="final-heart">♡</div>
+
+  <div class="small">И САМОЕ ГЛАВНОЕ...</div>
+
+  <h1>Тимофей.</h1>
+
+  <div class="card final-letter">
+
+    <p>
+      Я не знаю, как именно сложится наше будущее,
+      но мне очень нравится то, что происходит сейчас.
+    </p>
+
+    <br>
+
+    <p>
+      Мне нравится общаться с тобой, смеяться,
+      узнавать тебя и даже немного испытывать твоё терпение.
+    </p>
+
+    <br>
+
+    <p>
+      Возможно, между нами километры,
+      разные города и даже страны.
+      Но это не мешает мне искренне дорожить тобой.
+    </p>
+
+    <br>
+
+    <p>
+      Я не хочу обещать тебе целый мир.
+      Я просто хочу быть человеком, с которым
+      тебе будет приятно разговаривать,
+      делиться мыслями и улыбаться.
+    </p>
+
+    <br>
+
+    <p>
+      И знаешь что?
+      Мне действительно очень нравится один
+      русский мальчик по имени Тимофей.
+    </p>
+
+    <br>
+
+    <p>
+      Но, пожалуйста, не привыкай слишком сильно...
+      А то твоя маленькая преступница
+      может снова что-нибудь натворить. ;)
+    </p>
+
+    <div class="divider"></div>
+
+    <h2 style="color:#ffb6c8;">Ты мне очень нравишься ♡</h2>
+
+    <br>
+
+    <p>
+      С теплом и нежностью,<br>
+      <b>Твоя маленькая преступница. ♡</b>
+    </p>
+
+  </div>
+
+  <button onclick="restart()">Прочитать ещё раз ↻</button>
+
+  <div class="footer">
+    Этот маленький мир был создан специально для тебя.
+  </div>
+
+</section>
+
+
+<script>
+
+// STARS
+const stars = document.getElementById('stars');
+
+for(let i = 0; i < 90; i++) {
+  const star = document.createElement('div');
+  star.className = 'star';
+
+  const size = Math.random() * 3 + 1;
+
+  star.style.width = size + 'px';
+  star.style.height = size + 'px';
+  star.style.left = Math.random() * 100 + '%';
+  star.style.top = Math.random() * 100 + '%';
+  star.style.animationDelay = Math.random() * 3 + 's';
+
+  stars.appendChild(star);
+}
+
+
+// FLOATING HEARTS
+setInterval(() => {
+  const heart = document.createElement('div');
+
+  heart.className = 'heart';
+  heart.innerHTML = Math.random() > .5 ? '♡' : '♥';
+
+  heart.style.left = Math.random() * 100 + 'vw';
+  heart.style.fontSize = (Math.random() * 18 + 12) + 'px';
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 7000);
+}, 900);
+
+
+// NAME CHECK
+function checkName() {
+  const name = document.getElementById('nameInput').value
+    .trim()
+    .toLowerCase();
+
+  if(name === 'тимофей' || name === 'timofey') {
+    nextPage(2);
+  } else {
+    document.getElementById('error').style.display = 'block';
+  }
+}
+
+document.getElementById('nameInput')
+.addEventListener('keydown', function(e) {
+  if(e.key === 'Enter') checkName();
+});
+
+
+// PAGE NAVIGATION
+function nextPage(number) {
+  document.querySelectorAll('.page').forEach(page => {
+    page.classList.remove('active');
+  });
+
+  document.getElementById('page' + number)
+    .classList.add('active');
+
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+
+// CARDS
+function toggleCard(card) {
+  card.classList.toggle('open');
+}
+
+
+// PROMISES
+function togglePromise(item) {
+  item.classList.toggle('checked');
+
+  if(item.classList.contains('checked')) {
+    item.innerHTML = '✓ ' + item.innerHTML.replace(/^♡ /, '');
+  } else {
+    item.innerHTML = '♡ ' + item.innerHTML.replace(/^✓ /, '');
+  }
+}
+
+
+// MUSIC PLAYER
+const song = document.getElementById('song');
+const playBtn = document.getElementById('playBtn');
+const progress = document.getElementById('progress');
+
+function toggleMusic() {
+  if(song.paused) {
+    song.play().then(() => {
+      playBtn.innerHTML = '❚❚ Пауза';
+      document.getElementById('musicError').innerText = '';
+    }).catch(() => {
+      document.getElementById('musicError').innerText =
+        'Не удалось загрузить музыку. Проверь аудиофайл.';
+    });
+  } else {
+    song.pause();
+    playBtn.innerHTML = '▶ Воспроизвести';
+  }
+}
+
+song.addEventListener('loadedmetadata', () => {
+  document.getElementById('duration').innerText =
+    formatTime(song.duration);
+});
+
+song.addEventListener('timeupdate', () => {
+  if(song.duration) {
+    progress.value = (song.currentTime / song.duration) * 100;
+
+    document.getElementById('current').innerText =
+      formatTime(song.currentTime);
+  }
+});
+
+progress.addEventListener('input', () => {
+  if(song.duration) {
+    song.currentTime = (progress.value / 100) * song.duration;
+  }
+});
+
+song.addEventListener('ended', () => {
+  playBtn.innerHTML = '▶ Воспроизвести';
+});
+
+function formatTime(seconds) {
+  if(!Number.isFinite(seconds)) return '0:00';
+
+  const min = Math.floor(seconds / 60);
+  const sec = Math.floor(seconds % 60);
+
+  return min + ':' + String(sec).padStart(2, '0');
+}
+
+
+// RESTART
+function restart() {
+  song.pause();
+  song.currentTime = 0;
+
+  playBtn.innerHTML = '▶ Воспроизвести';
+  progress.value = 0;
+
+  document.getElementById('current').innerText = '0:00';
+
+  document.querySelectorAll('.memory').forEach(card => {
+    card.classList.remove('open');
+  });
+
+  document.querySelectorAll('.promise').forEach(item => {
+    item.classList.remove('checked');
+    item.innerHTML = '♡ ' + item.innerText.replace(/^✓ /, '');
+  });
+
+  nextPage(1);
+}
+
+</script>
+
+</body>
+</html>
